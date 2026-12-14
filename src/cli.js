@@ -19,10 +19,15 @@ fs.readFile(link, 'utf-8', (erro, texto) => {
 async function criarESalvaArquivo(listaPalavras, endereco) {
   const arquivoNovo = `${endereco}/resultado.txt`;
   const textoPalavras = JSON.stringify(listaPalavras);
-  try {
-    await fs.promises.writeFile(arquivoNovo, textoPalavras);
-    console.log('arquivo criado');
-  } catch (erro) {
-    throw erro;
-  }
+  await fs.promises
+    .writeFile(arquivoNovo, textoPalavras)
+    .then(() => {
+      console.log('arquivo criado');
+    })
+    .catch((erro) => {
+      console.log('Erro ao criar arquivo:', erro);
+    })
+    .finally(() => {
+      console.log('operacao finalizada');
+    });
 }
