@@ -4,6 +4,7 @@ import { contaPalavras } from './index.js';
 import trataErrors from './errors/funcoesErro.js';
 import { montaSaidaArquivo } from './helpers.js';
 import { Command } from 'commander';
+import chalk from 'chalk';
 
 const program = new Command();
 
@@ -15,7 +16,9 @@ program
     const { texto, destino } = options;
 
     if (!texto || !destino) {
-      console.error('erro: favor inserir caminho de origem e destino');
+      console.error(
+        chalk.red('erro: favor inserir caminho de origem e destino'),
+      );
       program.help();
       return;
     }
@@ -25,9 +28,9 @@ program
 
     try {
       processaArquivo(caminhoTexto, caminhoDestino);
-      console.log('texto processado com sucesso');
+      console.log(chalk.green('texto processado com sucesso'));
     } catch (error) {
-      console.log('occoreu um erro no processamento', erro);
+      console.log(chalk.red('occoreu um erro no processamento'), error);
     }
   });
 
