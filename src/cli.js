@@ -1,6 +1,7 @@
 import fs from 'fs';
 import { contaPalavras } from './index.js';
 import trataErrors from './errors/funcoesErro.js';
+import { montaSaidaArquivo } from './helpers.js';
 
 const caminhoArquivo = process.argv;
 const link = caminhoArquivo[2];
@@ -18,7 +19,7 @@ fs.readFile(link, 'utf-8', (erro, texto) => {
 
 async function criarESalvaArquivo(listaPalavras, endereco) {
   const arquivoNovo = `${endereco}/resultado.txt`;
-  const textoPalavras = JSON.stringify(listaPalavras);
+  const textoPalavras = montaSaidaArquivo(listaPalavras);
   await fs.promises
     .writeFile(arquivoNovo, textoPalavras)
     .then(() => {
